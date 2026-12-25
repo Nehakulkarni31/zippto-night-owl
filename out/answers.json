@@ -1,0 +1,151 @@
+{
+ "Q1": {
+  "sql": "SELECT count(*) AS delivered_orders FROM orders;",
+  "result": [
+   {
+    "delivered_orders": 316981
+   }
+  ]
+ },
+ "Q2": {
+  "sql": "SELECT city, round(sum(gmv-refund),2) AS net_gmv FROM orders WHERE post GROUP BY city ORDER BY net_gmv DESC;",
+  "result": [
+   {
+    "city": "Bengaluru",
+    "net_gmv": 32123771.74
+   },
+   {
+    "city": "Mumbai",
+    "net_gmv": 29164027.49
+   },
+   {
+    "city": "Gurugram",
+    "net_gmv": 17017372.66
+   },
+   {
+    "city": "Hyderabad",
+    "net_gmv": 16815852.52
+   }
+  ]
+ },
+ "Q3": {
+  "sql": "SELECT round(100.0*avg(night::INT),2) AS night_share_pct FROM orders WHERE post;",
+  "result": [
+   {
+    "night_share_pct": 16.89
+   }
+  ]
+ },
+ "Q4": {
+  "sql": "SELECT night, round(avg(gmv),2) AS aov FROM orders WHERE post GROUP BY night ORDER BY night DESC;",
+  "result": [
+   {
+    "night": true,
+    "aov": 475.08
+   },
+   {
+    "night": false,
+    "aov": 575.3
+   }
+  ]
+ },
+ "Q5": {
+  "sql": "SELECT night, round(100.0*avg((delivered_minutes<=promised_minutes)::INT),2) AS on_time_pct FROM orders WHERE post GROUP BY night ORDER BY night DESC;",
+  "result": [
+   {
+    "night": true,
+    "on_time_pct": 80.31
+   },
+   {
+    "night": false,
+    "on_time_pct": 66.58
+   }
+  ]
+ },
+ "Q6": {
+  "sql": "WITH m AS (SELECT night, count(*) n, sum(net_revenue-rider_cost-packaging) cm FROM orders WHERE post GROUP BY night)\nSELECT night, round((cm - CASE WHEN night THEN (SELECT sum(store_cost) FROM store_nights) ELSE 0 END)/n,2) AS cm_per_order FROM m ORDER BY night DESC;",
+  "result": [
+   {
+    "night": true,
+    "cm_per_order": -21.52
+   },
+   {
+    "night": false,
+    "cm_per_order": 97.17
+   }
+  ]
+ },
+ "Q7": {
+  "sql": "WITH o AS (SELECT city, count(*) n, sum(net_revenue-rider_cost-packaging) cm FROM orders WHERE post AND night GROUP BY city),\n     s AS (SELECT city, sum(store_cost) sc FROM store_nights GROUP BY city)\nSELECT city, round((cm-sc)/n,2) AS night_cm_per_order FROM o JOIN s USING (city) ORDER BY 2;",
+  "result": [
+   {
+    "city": "Hyderabad",
+    "night_cm_per_order": -52.14
+   },
+   {
+    "city": "Gurugram",
+    "night_cm_per_order": -50.65
+   },
+   {
+    "city": "Mumbai",
+    "night_cm_per_order": -9.41
+   },
+   {
+    "city": "Bengaluru",
+    "night_cm_per_order": -1.77
+   }
+  ]
+ },
+ "Q8": {
+  "sql": "WITH c AS (SELECT customer_id, count(*) n FROM orders WHERE post AND night GROUP BY 1)\nSELECT round(100.0*avg((n>=2)::INT),2) AS night_repeat_pct FROM c;",
+  "result": [
+   {
+    "night_repeat_pct": 85.72
+   }
+  ]
+ },
+ "Q9": {
+  "sql": "SELECT night, round(100.0*sum(refund)/sum(gmv),3) AS refund_rate_pct FROM orders WHERE post GROUP BY night ORDER BY night DESC;",
+  "result": [
+   {
+    "night": true,
+    "refund_rate_pct": 2.719
+   },
+   {
+    "night": false,
+    "refund_rate_pct": 1.81
+   }
+  ]
+ },
+ "Q10": {
+  "sql": "SELECT (SELECT count(*) FROM std)-(SELECT count(*) FROM dedup) AS duplicate_rows_removed;",
+  "result": [
+   {
+    "duplicate_rows_removed": 3702
+   }
+  ]
+ },
+ "Q11": {
+  "sql": "SELECT count(*) AS utc_rows FROM raw WHERE source_system='legacy_pos';",
+  "result": [
+   {
+    "utc_rows": 102224
+   }
+  ]
+ },
+ "Q12": {
+  "sql": "WITH u AS (SELECT experiment_group grp, count(*) users FROM read_csv('data/experiment_assignment.csv') GROUP BY 1),\n     n AS (SELECT grp, count(*) orders FROM orders WHERE post AND night GROUP BY 1),\n     r AS (SELECT grp, orders*1.0/users AS per_user FROM u JOIN n USING (grp))\nSELECT grp, round(per_user,4) AS night_orders_per_user,\n  round(100*(per_user/(SELECT per_user FROM r WHERE grp='control')-1),2) AS lift_pct FROM r ORDER BY grp;",
+  "result": [
+   {
+    "grp": "control",
+    "night_orders_per_user": 0.6501,
+    "lift_pct": 0.0
+   },
+   {
+    "grp": "free_delivery",
+    "night_orders_per_user": 0.7467,
+    "lift_pct": 14.85
+   }
+  ]
+ }
+}

@@ -1,0 +1,240 @@
+{
+ "band": [
+  {
+   "band": "00-02 night",
+   "orders": 21077,
+   "gmv": 10005947.54,
+   "aov": 474.73,
+   "margin_per_order": -21.49,
+   "on_time": 80.59,
+   "repeat_rate": 73.42
+  },
+  {
+   "band": "02-04 night",
+   "orders": 8266,
+   "gmv": 3934206.72,
+   "aov": 475.95,
+   "margin_per_order": -21.6,
+   "on_time": 79.6,
+   "repeat_rate": 36.92
+  },
+  {
+   "band": "04-12 morning",
+   "orders": 30545,
+   "gmv": 17517924.07,
+   "aov": 573.51,
+   "margin_per_order": 97.61,
+   "on_time": 66.46,
+   "repeat_rate": 37.65
+  },
+  {
+   "band": "12-17 afternoon",
+   "orders": 39435,
+   "gmv": 22847519.08,
+   "aov": 579.37,
+   "margin_per_order": 98.88,
+   "on_time": 67.13,
+   "repeat_rate": 44.72
+  },
+  {
+   "band": "17-22 evening",
+   "orders": 59747,
+   "gmv": 34263985.71,
+   "aov": 573.48,
+   "margin_per_order": 97.58,
+   "on_time": 66.1,
+   "repeat_rate": 56.86
+  },
+  {
+   "band": "22-24 late",
+   "orders": 14656,
+   "gmv": 8434222.32,
+   "aov": 575.48,
+   "margin_per_order": 90.02,
+   "on_time": 67.34,
+   "repeat_rate": 21.8
+  }
+ ],
+ "city": [
+  {
+   "city": "Bengaluru",
+   "orders": 58749,
+   "gmv": 32768928.7,
+   "aov": 557.78,
+   "margin_per_order": 80.06,
+   "on_time": 68.82,
+   "repeat_rate": 84.2
+  },
+  {
+   "city": "Gurugram",
+   "orders": 31009,
+   "gmv": 17351666.92,
+   "aov": 559.57,
+   "margin_per_order": 72.57,
+   "on_time": 68.52,
+   "repeat_rate": 84.28
+  },
+  {
+   "city": "Hyderabad",
+   "orders": 30642,
+   "gmv": 17133019.82,
+   "aov": 559.14,
+   "margin_per_order": 72.48,
+   "on_time": 69.0,
+   "repeat_rate": 83.84
+  },
+  {
+   "city": "Mumbai",
+   "orders": 53326,
+   "gmv": 29750190.0,
+   "aov": 557.89,
+   "margin_per_order": 79.21,
+   "on_time": 69.16,
+   "repeat_rate": 85.02
+  }
+ ],
+ "city_night": [
+  {
+   "city": "Bengaluru",
+   "band": "00-02 night",
+   "orders": 7248,
+   "gmv": 3454473.02,
+   "aov": 476.61,
+   "margin_per_order": -1.94,
+   "on_time": 80.49,
+   "repeat_rate": 73.8
+  },
+  {
+   "city": "Bengaluru",
+   "band": "02-04 night",
+   "orders": 2822,
+   "gmv": 1352153.23,
+   "aov": 479.15,
+   "margin_per_order": -1.34,
+   "on_time": 79.66,
+   "repeat_rate": 36.45
+  },
+  {
+   "city": "Gurugram",
+   "band": "00-02 night",
+   "orders": 3707,
+   "gmv": 1742506.97,
+   "aov": 470.06,
+   "margin_per_order": -50.99,
+   "on_time": 79.9,
+   "repeat_rate": 73.87
+  },
+  {
+   "city": "Gurugram",
+   "band": "02-04 night",
+   "orders": 1532,
+   "gmv": 727111.59,
+   "aov": 474.62,
+   "margin_per_order": -49.84,
+   "on_time": 79.96,
+   "repeat_rate": 39.22
+  },
+  {
+   "city": "Hyderabad",
+   "band": "00-02 night",
+   "orders": 3609,
+   "gmv": 1725370.85,
+   "aov": 478.07,
+   "margin_per_order": -52.46,
+   "on_time": 79.8,
+   "repeat_rate": 72.85
+  },
+  {
+   "city": "Hyderabad",
+   "band": "02-04 night",
+   "orders": 1452,
+   "gmv": 694857.95,
+   "aov": 478.55,
+   "margin_per_order": -51.35,
+   "on_time": 80.79,
+   "repeat_rate": 37.58
+  },
+  {
+   "city": "Mumbai",
+   "band": "00-02 night",
+   "orders": 6513,
+   "gmv": 3083596.7,
+   "aov": 473.45,
+   "margin_per_order": -9.3,
+   "on_time": 81.53,
+   "repeat_rate": 73.05
+  },
+  {
+   "city": "Mumbai",
+   "band": "02-04 night",
+   "orders": 2460,
+   "gmv": 1160083.95,
+   "aov": 471.58,
+   "margin_per_order": -9.7,
+   "on_time": 78.62,
+   "repeat_rate": 35.67
+  }
+ ],
+ "hour": [
+  {
+   "h": 0,
+   "orders": 12281,
+   "var_cm": 48.85250463317319
+  },
+  {
+   "h": 1,
+   "orders": 8796,
+   "var_cm": 48.19610361527967
+  },
+  {
+   "h": 2,
+   "orders": 5303,
+   "var_cm": 48.932756703752595
+  },
+  {
+   "h": 3,
+   "orders": 2963,
+   "var_cm": 49.242532838339514
+  }
+ ],
+ "breakeven": {
+  "var_cm": 48.70962650035784,
+  "orders_per_store_night": 32.74888392857143,
+  "needed": 47.21859240663862,
+  "total_loss": -631513.4295999999,
+  "store_cost": 2060800.0,
+  "by_group": {
+   "control": 61.98528149238356,
+   "free_delivery": 37.25838391519614
+  }
+ },
+ "night_users_day": {
+  "night users": {
+   "n": 8968,
+   "pre": 3.4539473684210527,
+   "post": 3.4391168599464765
+  },
+  "others": {
+   "n": 31366,
+   "pre": 3.579672256583562,
+   "post": 3.6198750239112414
+  }
+ },
+ "backtest_mape": 3.6965893656227147,
+ "forecast_weekly": [
+  3570.0,
+  3570.0,
+  3570.0,
+  3570.0
+ ],
+ "actual_weekly": [
+  3946,
+  3766,
+  3791,
+  3560,
+  3538,
+  3637,
+  3567,
+  3538
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "raw": 340249,
+ "dedup": 336547,
+ "valid": 335647,
+ "refunds": 10005,
+ "orders": 316981,
+ "city_variants_fixed": 102359,
+ "exact_duplicate_rows": 1133,
+ "test_rows_raw": 917,
+ "test_rows_after_dedup": 900,
+ "refund_rows": 10005,
+ "cancelled_rows": 8661,
+ "empty_store_nights": 0,
+ "night_orders_at_non_night_stores": 0,
+ "night_cm_if_refunds_deducted": -34.43791396926037
+}

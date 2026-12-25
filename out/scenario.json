@@ -1,0 +1,42 @@
+{
+ "Bengaluru": {
+  "orders": 9552.38,
+  "var_per_order": 61.83,
+  "store_cost": 515200.0,
+  "profit": 75430.2,
+  "cm_per_order": 7.9,
+  "stores": 4,
+  "breakeven_stores": 4.59,
+  "profit_now": -17815.72
+ },
+ "Gurugram": {
+  "orders": 4726.67,
+  "var_per_order": 61.08,
+  "store_cost": 515200.0,
+  "profit": -226502.28,
+  "cm_per_order": -47.92,
+  "stores": 4,
+  "breakeven_stores": 2.24,
+  "profit_now": -265379.95
+ },
+ "Hyderabad": {
+  "orders": 4809.42,
+  "var_per_order": 63.28,
+  "store_cost": 515200.0,
+  "profit": -210871.1,
+  "cm_per_order": -43.85,
+  "stores": 4,
+  "breakeven_stores": 2.36,
+  "profit_now": -263896.17
+ },
+ "Mumbai": {
+  "orders": 8220.49,
+  "var_per_order": 61.93,
+  "store_cost": 515200.0,
+  "profit": -6085.75,
+  "cm_per_order": -0.74,
+  "stores": 4,
+  "breakeven_stores": 3.95,
+  "profit_now": -84421.58
+ }
+}
