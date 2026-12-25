@@ -10,7 +10,7 @@ for label, col in [('City','city'), ('Hour band','band'), ('Week (Mon start)','w
     pick = st.sidebar.multiselect(label, sorted(o[col].unique()))
     if pick: o = o[o[col].isin(pick)]
 if o.empty: st.warning('No orders match these filters.'); st.stop()
-k = st.columns(6)
+k = st.columns(3) + st.columns(3)
 rep = (o.customer_id.value_counts() >= 2).mean()
 for c, (n, v) in zip(k, [('Orders', f'{len(o):,}'), ('GMV', f'Rs {o.gmv.sum()/1e6:.2f} M'), ('AOV', f'Rs {o.gmv.mean():.0f}'),
     ('Margin / order', f'Rs {o.cm.mean():.2f}'), ('Repeat rate', f'{rep:.1%}'), ('On-time', f'{o.on_time.mean():.1%}')]): c.metric(n, v)
